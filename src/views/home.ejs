@@ -1,0 +1,78 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/home.css" />
+
+<body>
+  <div class="home_container">
+    <header class="home_top">
+      <a class="home_brand" href="/admin">
+        <img src="/img/favicon.svg" alt="" width="30" height="30" />
+        <span>ecoloop</span>
+      </a>
+      <nav class="home_nav" aria-label="Main">
+        <% if(!member) { %>
+        <a href="/admin/login">Log in</a>
+        <a href="/admin/signup" class="btn btn_primary">Register store</a>
+        <% } else { %>
+        <a href="/admin/product/all">Products</a>
+        <a href="/admin/user/all">Customers</a>
+        <a href="/admin/logout" onclick="return confirm('Do you want to logout?')">Log out</a>
+        <% } %>
+      </nav>
+    </header>
+
+    <main class="home_hero">
+      <div class="hero_text">
+        <h1>Keep good things in the loop.</h1>
+        <p>
+          The ECOLOOP store admin. Add eco-friendly, recycled, second-hand and
+          upcycled products, choose what goes on sale, and look after customer
+          accounts.
+        </p>
+        <div class="hero_actions">
+          <% if(!member) { %>
+          <a class="btn btn_primary" href="/admin/login">Log in to the store</a>
+          <a class="btn btn_ghost" href="/admin/signup">Register store</a>
+          <% } else { %>
+          <a class="btn btn_primary" href="/admin/product/all">Manage products</a>
+          <a class="btn btn_ghost" href="/admin/user/all">View customers</a>
+          <% } %>
+        </div>
+        <% if(member) { %>
+        <p class="hero_signed">Signed in as <strong><%= member.memberNick %></strong></p>
+        <% } %>
+      </div>
+
+      <figure class="loop_frame" aria-hidden="true">
+        <svg class="loop_svg" viewBox="0 0 400 220">
+          <path
+            id="loopPath"
+            class="loop_track"
+            d="M200,110 C240,40 350,40 350,110 C350,180 240,180 200,110 C160,40 50,40 50,110 C50,180 160,180 200,110 Z"
+          />
+          <path
+            class="loop_draw"
+            pathLength="1"
+            d="M200,110 C240,40 350,40 350,110 C350,180 240,180 200,110 C160,40 50,40 50,110 C50,180 160,180 200,110 Z"
+          />
+          <g class="loop_dots">
+            <circle r="9" fill="#3E7B4F"><animateMotion dur="9s" repeatCount="indefinite" begin="0s"><mpath href="#loopPath" /></animateMotion></circle>
+            <circle r="9" fill="#2E5BD8"><animateMotion dur="9s" repeatCount="indefinite" begin="-2.25s"><mpath href="#loopPath" /></animateMotion></circle>
+            <circle r="9" fill="#B97A0F"><animateMotion dur="9s" repeatCount="indefinite" begin="-4.5s"><mpath href="#loopPath" /></animateMotion></circle>
+            <circle r="9" fill="#8A4FA3"><animateMotion dur="9s" repeatCount="indefinite" begin="-6.75s"><mpath href="#loopPath" /></animateMotion></circle>
+          </g>
+        </svg>
+        <figcaption class="loop_legend">
+          <span class="chip chip_ECO_FRIENDLY">Eco-friendly</span>
+          <span class="chip chip_RECYCLED">Recycled</span>
+          <span class="chip chip_SECOND_HAND">Second-hand</span>
+          <span class="chip chip_UPCYCLED">Upcycled</span>
+        </figcaption>
+      </figure>
+    </main>
+  </div>
+
+  <script type="text/javascript" src="/js/home.js"></script>
+</body>
+
+<%- include('includes/footer') %>

@@ -1,0 +1,80 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/login.css" />
+<link rel="stylesheet" type="text/css" href="/css/signup.css" />
+
+<body>
+  <div class="auth_container">
+    <aside class="auth_side">
+      <a class="auth_brand" href="/admin">
+        <img src="/img/favicon.svg" alt="" width="30" height="30" />
+        <span>ecoloop</span>
+      </a>
+      <p class="auth_quote">
+        One store account runs the whole shop. Register it once.
+      </p>
+    </aside>
+
+    <main class="auth_main">
+      <form
+        class="auth_form signup_form"
+        onsubmit="return validateSignupForm();"
+        action="/admin/signup"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <h1>Register the store</h1>
+        <p class="auth_sub">
+          Already registered? <a href="/admin/login">Log in</a>
+        </p>
+
+        <div class="field_row">
+          <div class="field">
+            <label for="memberNick">Store name</label>
+            <input type="text" id="memberNick" name="memberNick" class="member-nick" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="memberPhone">Phone</label>
+            <input type="text" id="memberPhone" name="memberPhone" class="member-phone" autocomplete="tel" placeholder="010-0000-0000" />
+          </div>
+        </div>
+
+        <div class="field_row">
+          <div class="field">
+            <label for="memberPassword">Password</label>
+            <input type="password" id="memberPassword" name="memberPassword" class="member-password" autocomplete="new-password" />
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Repeat password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="confirm-password" autocomplete="new-password" />
+          </div>
+        </div>
+
+        <div class="media_frame">
+          <img class="upload-img-frame" src="/img/default.svg" alt="Store image preview" />
+          <div class="file-box">
+            <span class="media_title">Store image</span>
+            <input class="upload-name" value="No image chosen" disabled="disabled" />
+            <label for="input-file" class="btn btn_ghost file_label">Choose image</label>
+            <input
+              type="file"
+              id="input-file"
+              class="upload-hidden member-image"
+              name="memberImage"
+              accept="image/png, image/jpeg"
+            />
+            <p class="field_hint">JPG, JPEG or PNG.</p>
+          </div>
+        </div>
+
+        <input name="memberType" value="STORE" hidden />
+
+        <button class="btn btn_primary auth_submit" name="signup" type="submit">Register store</button>
+        <a class="auth_back" href="/admin">Back to home</a>
+      </form>
+    </main>
+  </div>
+  <script type="text/javascript" src="/js/signup.js"></script>
+</body>
+
+<%- include('includes/footer') %>

@@ -1,0 +1,77 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/users.css" />
+
+<body>
+  <div class="app_shell">
+    <%- include('includes/sidebar', { active: 'users' }) %>
+
+    <main class="page_main users-container">
+      <div class="page_head">
+        <div>
+          <h1>Customers</h1>
+          <p><%= users.length %> registered customers. Block or delete an account from its status.</p>
+        </div>
+      </div>
+
+      <div class="table_wrap">
+        <% if (users.length === 0) { %>
+        <div class="empty_state">
+          <strong>No customers yet</strong>
+          Customers appear here after they sign up in the ECOLOOP shop.
+        </div>
+        <% } else { %>
+        <table class="data_table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th class="num">Eco points</th>
+              <th>Joined</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.map(function (value, index) { %>
+            <tr>
+              <td class="row_index"><%= index + 1 %></td>
+              <td>
+                <div class="user_cell">
+                  <img
+                    src="<%= value.memberImage ? '/' + value.memberImage : '/img/default.svg' %>"
+                    alt=""
+                    loading="lazy"
+                    onerror="this.src='/img/default.svg'"
+                  />
+                  <span><%= value.memberNick %></span>
+                </div>
+              </td>
+              <td><%= value.memberPhone %></td>
+              <td class="num"><%= value.memberPoints || 0 %></td>
+              <td class="muted"><%= value.createdAt ? new Date(value.createdAt).toLocaleDateString("en-CA") : "" %></td>
+              <td>
+                <select
+                  class="spec_select member-status"
+                  id="<%= value._id %>"
+                  data-status="<%= value.memberStatus %>"
+                  aria-label="Status of <%= value.memberNick %>"
+                >
+                  <option value="ACTIVE" <%= value.memberStatus === 'ACTIVE' ? 'selected' : '' %>>Active</option>
+                  <option value="BLOCK" <%= value.memberStatus === 'BLOCK' ? 'selected' : '' %>>Block</option>
+                  <option value="DELETE" <%= value.memberStatus === 'DELETE' ? 'selected' : '' %>>Delete</option>
+                </select>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </main>
+  </div>
+
+  <script type="text/javascript" src="/js/users.js"></script>
+</body>
+
+<%- include('includes/footer') %>

@@ -1,0 +1,125 @@
+.home_container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.home_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+}
+.home_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 800 22px var(--font_display);
+  letter-spacing: -0.03em;
+}
+.home_nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.home_nav a:not(.btn) {
+  color: var(--ink_soft);
+  text-decoration: none;
+  font-weight: 500;
+}
+.home_nav a:not(.btn):hover {
+  color: var(--ink);
+}
+
+.home_hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 48px;
+  padding: 32px 0 80px;
+}
+.hero_text h1 {
+  font-size: clamp(44px, 6.4vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  max-width: 9ch;
+}
+.hero_text p {
+  font-size: 18px;
+  color: var(--ink_soft);
+  max-width: 46ch;
+  margin: 24px 0 32px;
+}
+.hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero_text .hero_signed {
+  font-size: 14px;
+  margin: 20px 0 0;
+}
+
+.loop_frame {
+  margin: 0;
+}
+.loop_svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.loop_track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 22;
+  stroke-linecap: round;
+}
+.loop_draw {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: loop_draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+.loop_dots circle {
+  stroke: var(--paper);
+  stroke-width: 3;
+}
+@keyframes loop_draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.loop_legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .home_container {
+    padding: 0 16px;
+  }
+  .home_nav {
+    gap: 14px;
+  }
+  .home_hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 16px 0 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loop_draw {
+    stroke-dashoffset: 0;
+  }
+}

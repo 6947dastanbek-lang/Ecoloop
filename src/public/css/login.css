@@ -1,0 +1,98 @@
+.auth_container {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) 1.1fr;
+  min-height: 100vh;
+}
+.auth_side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 40px 48px;
+  background: var(--ink);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.auth_side::after {
+  /* kategoriya ranglari: saralash qutilari */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--moss) 0 25%,
+    var(--cobalt) 25% 50%,
+    var(--amber) 50% 75%,
+    var(--plum) 75% 100%
+  );
+}
+.auth_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font: 800 22px var(--font_display);
+  letter-spacing: -0.03em;
+}
+.auth_quote {
+  font: 700 clamp(28px, 3.2vw, 40px) / 1.1 var(--font_display);
+  letter-spacing: -0.03em;
+  max-width: 15ch;
+  margin: 0;
+}
+
+.auth_main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+.auth_form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.auth_form h1 {
+  font-size: 32px;
+}
+.auth_sub {
+  margin: -8px 0 8px;
+  color: var(--ink_soft);
+}
+.auth_submit {
+  height: 48px;
+  margin-top: 6px;
+}
+.auth_back {
+  align-self: center;
+  color: var(--ink_faint);
+  font-size: 14px;
+  text-decoration: none;
+}
+.auth_back:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .auth_container {
+    grid-template-columns: 1fr;
+  }
+  .auth_side {
+    padding: 20px 16px 28px;
+    gap: 24px;
+  }
+  .auth_quote {
+    font-size: 24px;
+    max-width: none;
+  }
+  .auth_main {
+    padding: 32px 16px 48px;
+    align-items: flex-start;
+  }
+}

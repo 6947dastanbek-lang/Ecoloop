@@ -1,0 +1,22 @@
+<aside class="side_bar">
+  <a class="brand" href="/admin">
+    <img src="/img/favicon.svg" alt="" width="32" height="32" />
+    <span>ecoloop</span>
+  </a>
+  <nav class="side_nav" aria-label="Admin">
+    <a href="/admin" class="<%= active === 'home' ? 'is_active' : '' %>">Home</a>
+    <a href="/admin/product/all" class="<%= active === 'products' ? 'is_active' : '' %>">Products</a>
+    <a href="/admin/user/all" class="<%= active === 'users' ? 'is_active' : '' %>">Customers</a>
+  </nav>
+  <div class="side_store">
+    <img
+      src="<%= member && member.memberImage ? '/' + member.memberImage : '/img/default.svg' %>"
+      alt=""
+      onerror="this.src='/img/default.svg'"
+    />
+    <div>
+      <strong><%= member ? member.memberNick : '' %></strong>
+      <a href="/admin/logout" onclick="return confirm('Do you want to logout?')">Log out</a>
+    </div>
+  </div>
+</aside>

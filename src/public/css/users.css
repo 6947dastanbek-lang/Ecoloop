@@ -1,0 +1,18 @@
+.user_cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.user_cell img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--paper);
+  flex-shrink: 0;
+}
+.muted {
+  color: var(--ink_faint);
+  font-variant-numeric: tabular-nums;
+}

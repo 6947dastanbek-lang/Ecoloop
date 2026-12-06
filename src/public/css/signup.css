@@ -1,0 +1,70 @@
+.signup_form {
+  max-width: 520px;
+}
+.field_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.media_frame {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius_m);
+  background: var(--surface);
+}
+.upload-img-frame {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius_m);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.file-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.media_title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink_soft);
+}
+.upload-name {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: 400 14px var(--font_body);
+  color: var(--ink);
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.file_label {
+  height: 36px;
+}
+.upload-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.upload-hidden:focus-visible + .field_hint,
+.file-box:focus-within .file_label {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .field_row {
+    grid-template-columns: 1fr;
+  }
+  .media_frame {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

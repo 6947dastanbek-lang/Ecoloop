@@ -1,0 +1,54 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/login.css" />
+
+<body>
+  <div class="auth_container">
+    <aside class="auth_side">
+      <a class="auth_brand" href="/admin">
+        <img src="/img/favicon.svg" alt="" width="30" height="30" />
+        <span>ecoloop</span>
+      </a>
+      <p class="auth_quote">
+        Eco-friendly, recycled, second-hand and upcycled goods, sold by one store.
+      </p>
+    </aside>
+
+    <main class="auth_main">
+      <form class="auth_form" action="/admin/login" method="POST">
+        <h1>Log in to the store</h1>
+        <p class="auth_sub">
+          No store account yet? <a href="/admin/signup">Register the store</a>
+        </p>
+
+        <div class="field">
+          <label for="memberNick">Store name</label>
+          <input
+            type="text"
+            id="memberNick"
+            name="memberNick"
+            class="member-nick"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="memberPassword">Password</label>
+          <input
+            type="password"
+            id="memberPassword"
+            name="memberPassword"
+            class="member-password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button class="btn btn_primary auth_submit" name="login" type="submit">Log in</button>
+        <a class="auth_back" href="/admin">Back to home</a>
+      </form>
+    </main>
+  </div>
+</body>
+
+<%- include('includes/footer') %>
