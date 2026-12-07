@@ -13,6 +13,7 @@ import { ObjectId } from "mongoose";
 import MemberModel from "../schema/Member.model";
 import MemberService from "./Member.service";
 import { OrderStatus } from "../libs/enums/order.enum";
+import { MemberType } from "../libs/enums/member.enum";
 class OrderService {
   private readonly orderModel;
   private readonly orderItemModel;
@@ -27,6 +28,10 @@ class OrderService {
     member: Member,
     input: OrderItemInput[],
   ): Promise<Order> {
+    // ECOLOOP: store (admin) akkaunti saytga kira oladi, lekin buyurtma bera olmaydi
+    if (member.memberType === MemberType.STORE) {
+      throw new Errors(HttpCode.FORBIDDEN, Message.STORE_CANNOT_ORDER);
+    }
     const memberId = shapeIntoMongooseObjectId(member._id);
     const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
       return accumulator + item.itemPrice * item.itemQuantity;

@@ -28,6 +28,7 @@ export enum Message {
     CREATE_FAILED = "Create is failed!",
     UPDATE_FAILED = "Update is failed!",
     NOT_AUTHENTICATED = "You are not authenticated, Please login first",
+    STORE_CANNOT_ORDER = "The store account cannot place orders. Log in as a customer to buy.",
     BAD_REQUEST = "BAD_REQUEST",
 }
 class Errors extends Error {
