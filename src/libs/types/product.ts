@@ -3,7 +3,14 @@ import {
   ProductCategory,
   ProductCondition,
   ProductStatus,
+  ProductUnit,
 } from "../enums/product.enum";
+
+export interface ProductPackage {
+  size: string;
+  label: string;
+  price: number;
+}
 
 export interface Product {
   _id: ObjectId;
@@ -12,6 +19,8 @@ export interface Product {
   productName: string;
   productPrice: number;
   productLeftCount: number;
+  productUnit?: ProductUnit;
+  productPackages?: ProductPackage[];
   productCondition: ProductCondition;
   productDesc?: string;
   productImages: string[];
@@ -32,6 +41,7 @@ export interface ProductInput {
   productName: string;
   productPrice: number;
   productLeftCount: number;
+  productUnit?: ProductUnit;
   productCondition?: ProductCondition;
   productDesc?: string;
   productImages?: string[];
@@ -45,6 +55,7 @@ export interface ProductUpdateInput {
   productName?: string;
   productPrice?: number;
   productLeftCount?: number;
+  productUnit?: ProductUnit;
   productCondition?: ProductCondition;
   productDesc?: string;
   productImages?: string[];

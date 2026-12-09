@@ -14,6 +14,10 @@ import MemberModel from "../schema/Member.model";
 import MemberService from "./Member.service";
 import { OrderStatus } from "../libs/enums/order.enum";
 import { MemberType } from "../libs/enums/member.enum";
+import ProductModel from "../schema/Product.model";
+import { ProductUnit } from "../libs/enums/product.enum";
+
+const BULK_MIN = 10; // ECOLOOP: litr va kg mahsulotlar kamida 10 tadan
 class OrderService {
   private readonly orderModel;
   private readonly orderItemModel;
@@ -32,6 +36,7 @@ class OrderService {
     if (member.memberType === MemberType.STORE) {
       throw new Errors(HttpCode.FORBIDDEN, Message.STORE_CANNOT_ORDER);
     }
+    await this.checkOrderItems(input);
     const memberId = shapeIntoMongooseObjectId(member._id);
     const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
       return accumulator + item.itemPrice * item.itemQuantity;
@@ -54,6 +59,37 @@ class OrderService {
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
   }
+  // ECOLOOP: miqdor va narxni serverda tekshirish (litr/kg kamida 10, narx bazadagidek)
+  private async checkOrderItems(input: OrderItemInput[]): Promise<void> {
+    const ids = input.map((item) => shapeIntoMongooseObjectId(item.productId));
+    const products = await ProductModel.find({ _id: { $in: ids } })
+      .lean()
+      .exec();
+
+    for (const item of input) {
+      const product: any = products.find(
+        (ele: any) => String(ele._id) === String(item.productId),
+      );
+      if (!product) throw new Errors(HttpCode.BAD_REQUEST, Message.NO_DATA_FOUND);
+
+      const isBulk =
+        product.productUnit === ProductUnit.LITER ||
+        product.productUnit === ProductUnit.KG;
+      if (isBulk && item.itemQuantity < BULK_MIN)
+        throw new Errors(HttpCode.BAD_REQUEST, Message.BULK_MIN_QUANTITY);
+      if (!isBulk && item.itemQuantity < 1)
+        throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+
+      const packages = product.productPackages ?? [];
+      const validPrices: number[] =
+        packages.length > 0
+          ? packages.map((pkg: any) => pkg.price)
+          : [product.productPrice];
+      if (!validPrices.includes(item.itemPrice))
+        throw new Errors(HttpCode.BAD_REQUEST, Message.WRONG_ITEM_PRICE);
+    }
+  }
+
   //define
   private async recordOrderItem(
     orderId: ObjectId,

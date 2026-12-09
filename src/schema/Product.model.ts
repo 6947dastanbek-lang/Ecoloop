@@ -3,6 +3,7 @@ import {
     ProductCategory,
     ProductCondition,
     ProductStatus,
+    ProductUnit,
 } from "../libs/enums/product.enum";
 
 const productSchema = new Schema(
@@ -32,6 +33,25 @@ const productSchema = new Schema(
         productLeftCount: {
             type: Number,
             required: true,
+        },
+
+        // ECOLOOP: LITER/KG — narx 1 birlik uchun, kamida 10; SET — kichik/o'rta/katta to'plam
+        productUnit: {
+            type: String,
+            enum: ProductUnit,
+            default: ProductUnit.SET,
+        },
+
+        productPackages: {
+            type: [
+                {
+                    _id: false,
+                    size: { type: String, required: true },
+                    label: { type: String, required: true },
+                    price: { type: Number, required: true },
+                },
+            ],
+            default: [],
         },
 
         productCondition: {

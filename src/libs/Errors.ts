@@ -29,6 +29,8 @@ export enum Message {
     UPDATE_FAILED = "Update is failed!",
     NOT_AUTHENTICATED = "You are not authenticated, Please login first",
     STORE_CANNOT_ORDER = "The store account cannot place orders. Log in as a customer to buy.",
+    BULK_MIN_QUANTITY = "Milk, feed and fertilizer are sold from 10 L or 10 kg per item.",
+    WRONG_ITEM_PRICE = "A price in your basket is out of date. Remove the item and add it again.",
     BAD_REQUEST = "BAD_REQUEST",
 }
 class Errors extends Error {

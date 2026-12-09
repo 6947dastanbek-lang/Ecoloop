@@ -5,6 +5,7 @@ export interface OrderItem {
     _id: ObjectId;
     itemQuantity: number;
     itemPrice: number;
+    itemOption?: string;
     orderId: ObjectId;
     productId: ObjectId;
     createdAt: Date;
@@ -25,6 +26,7 @@ export interface Order {
 export interface OrderItemInput {
     itemQuantity: number;
     itemPrice: number;
+    itemOption?: string;
     productId: ObjectId;
     orderId?: ObjectId;
 }

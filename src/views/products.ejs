@@ -3,6 +3,7 @@
 <link rel="stylesheet" type="text/css" href="/css/products.css" />
 
 <%
+  const unitLabels = { LITER: "L", KG: "kg", SET: "set" };
   const categoryLabels = { DAIRY: "Milk & dairy", FEED: "Silage & feed", FERTILIZER: "Organic fertilizer", FARM_TECH: "Farm tech" };
   const conditionLabels = { NEW: "New", LIKE_NEW: "Like new", USED: "Used" };
   const onSale = products.filter(function (p) { return p.productStatus === "PROCESS"; }).length;
@@ -41,7 +42,7 @@
           <input name="productStatus" value="PAUSE" class="product-status" hidden />
 
           <div class="field">
-            <label for="productPrice">Price (₩)</label>
+            <label for="productPrice">Price (₩ per unit)</label>
             <input type="number" id="productPrice" name="productPrice" class="product-price" min="0" step="100" placeholder="12000" />
           </div>
           <div class="field">
@@ -64,6 +65,14 @@
               <option value="NEW" selected>New</option>
               <option value="LIKE_NEW">Like new</option>
               <option value="USED">Used</option>
+            </select>
+          </div>
+          <div class="field span_2">
+            <label for="productUnit">Sold by</label>
+            <select id="productUnit" class="product-unit" name="productUnit">
+              <option value="LITER" selected>Litre (min 10 L)</option>
+              <option value="KG">Kilogram (min 10 kg)</option>
+              <option value="SET">Set (min 1)</option>
             </select>
           </div>
 
@@ -135,8 +144,8 @@
               </td>
               <td><span class="chip chip_<%= value.productCategory %>"><%= categoryLabels[value.productCategory] || value.productCategory %></span></td>
               <td><%= conditionLabels[value.productCondition] || value.productCondition %></td>
-              <td class="num">₩<%= Number(value.productPrice).toLocaleString("ko-KR") %></td>
-              <td class="num <%= value.productLeftCount < 5 ? 'stock_low' : '' %>"><%= value.productLeftCount %></td>
+              <td class="num">₩<%= Number(value.productPrice).toLocaleString("ko-KR") %><% if (value.productUnit && value.productUnit !== "SET") { %> / <%= unitLabels[value.productUnit] %><% } %></td>
+              <td class="num <%= value.productLeftCount < 5 ? 'stock_low' : '' %>"><%= Number(value.productLeftCount).toLocaleString("ko-KR") %> <%= unitLabels[value.productUnit] || "" %></td>
               <td class="num"><%= value.productViews %></td>
               <td>
                 <select
