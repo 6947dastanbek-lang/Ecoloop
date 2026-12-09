@@ -3,7 +3,7 @@
 <link rel="stylesheet" type="text/css" href="/css/products.css" />
 
 <%
-  const categoryLabels = { DAIRY: "Dairy", FEED: "Silage & feed", FERTILIZER: "Organic fertilizer", FARM_TECH: "Farm tech" };
+  const categoryLabels = { DAIRY: "Milk & dairy", FEED: "Silage & feed", FERTILIZER: "Organic fertilizer", FARM_TECH: "Farm tech" };
   const conditionLabels = { NEW: "New", LIKE_NEW: "Like new", USED: "Used" };
   const onSale = products.filter(function (p) { return p.productStatus === "PROCESS"; }).length;
 %>
@@ -52,7 +52,7 @@
           <div class="field">
             <label for="productCategory">Category</label>
             <select id="productCategory" class="product-category" name="productCategory">
-              <option value="DAIRY" selected>Dairy</option>
+              <option value="DAIRY" selected>Milk &amp; dairy</option>
               <option value="FEED">Silage &amp; feed</option>
               <option value="FERTILIZER">Organic fertilizer</option>
               <option value="FARM_TECH">Farm tech</option>
