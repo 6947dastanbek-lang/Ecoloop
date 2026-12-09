@@ -3,7 +3,7 @@
 <link rel="stylesheet" type="text/css" href="/css/products.css" />
 
 <%
-  const categoryLabels = { ECO_FRIENDLY: "Eco-friendly", RECYCLED: "Recycled", SMALL_FURNITURE: "Small furniture", UPCYCLED: "Upcycled" };
+  const categoryLabels = { DAIRY: "Dairy", FEED: "Silage & feed", FERTILIZER: "Organic fertilizer", FARM_TECH: "Farm tech" };
   const conditionLabels = { NEW: "New", LIKE_NEW: "Like new", USED: "Used" };
   const onSale = products.filter(function (p) { return p.productStatus === "PROCESS"; }).length;
 %>
@@ -52,10 +52,10 @@
           <div class="field">
             <label for="productCategory">Category</label>
             <select id="productCategory" class="product-category" name="productCategory">
-              <option value="ECO_FRIENDLY" selected>Eco-friendly</option>
-              <option value="RECYCLED">Recycled</option>
-              <option value="SMALL_FURNITURE">Small furniture</option>
-              <option value="UPCYCLED">Upcycled</option>
+              <option value="DAIRY" selected>Dairy</option>
+              <option value="FEED">Silage &amp; feed</option>
+              <option value="FERTILIZER">Organic fertilizer</option>
+              <option value="FARM_TECH">Farm tech</option>
             </select>
           </div>
           <div class="field">
