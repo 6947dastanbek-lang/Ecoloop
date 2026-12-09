@@ -42,6 +42,11 @@ const productSchema = new Schema(
             default: ProductUnit.SET,
         },
 
+        // ECOLOOP: mahsulotning o'z minimal miqdori (masalan silos 500 kg); bo'lmasa litr/kg uchun 10
+        productMinQty: {
+            type: Number,
+        },
+
         productPackages: {
             type: [
                 {

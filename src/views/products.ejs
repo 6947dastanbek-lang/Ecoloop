@@ -67,7 +67,11 @@
               <option value="USED">Used</option>
             </select>
           </div>
-          <div class="field span_2">
+          <div class="field">
+            <label for="productMinQty">Minimum order</label>
+            <input type="number" id="productMinQty" name="productMinQty" class="product-min-qty" min="1" placeholder="500" />
+          </div>
+          <div class="field">
             <label for="productUnit">Sold by</label>
             <select id="productUnit" class="product-unit" name="productUnit">
               <option value="LITER" selected>Litre (min 10 L)</option>

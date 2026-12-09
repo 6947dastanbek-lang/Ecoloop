@@ -18,6 +18,7 @@ import ProductModel from "../schema/Product.model";
 import { ProductUnit } from "../libs/enums/product.enum";
 
 const BULK_MIN = 10; // ECOLOOP: litr va kg mahsulotlar kamida 10 tadan
+const MIN_ORDER_TOTAL = 100000; // ECOLOOP: eng kam buyurtma summasi
 class OrderService {
   private readonly orderModel;
   private readonly orderItemModel;
@@ -41,7 +42,10 @@ class OrderService {
     const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
       return accumulator + item.itemPrice * item.itemQuantity;
     }, 0);
-    const delivery = amount < 50000 ? 3000 : 0; // KRW: ₩50,000 dan kam bo‘lsa ₩3,000 yetkazish
+    // ECOLOOP: ulgurji savdo — eng kam buyurtma ₩100,000, yetkazish bepul
+    if (amount < MIN_ORDER_TOTAL)
+      throw new Errors(HttpCode.BAD_REQUEST, Message.MIN_ORDER_TOTAL);
+    const delivery = 0;
 
     try {
       const newOrder: Order = await this.orderModel.create({
@@ -75,10 +79,9 @@ class OrderService {
       const isBulk =
         product.productUnit === ProductUnit.LITER ||
         product.productUnit === ProductUnit.KG;
-      if (isBulk && item.itemQuantity < BULK_MIN)
+      const minQty = product.productMinQty ?? (isBulk ? BULK_MIN : 1);
+      if (item.itemQuantity < minQty)
         throw new Errors(HttpCode.BAD_REQUEST, Message.BULK_MIN_QUANTITY);
-      if (!isBulk && item.itemQuantity < 1)
-        throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 
       const packages = product.productPackages ?? [];
       const validPrices: number[] =

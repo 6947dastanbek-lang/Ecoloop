@@ -20,6 +20,7 @@ export interface Product {
   productPrice: number;
   productLeftCount: number;
   productUnit?: ProductUnit;
+  productMinQty?: number;
   productPackages?: ProductPackage[];
   productCondition: ProductCondition;
   productDesc?: string;
@@ -42,6 +43,7 @@ export interface ProductInput {
   productPrice: number;
   productLeftCount: number;
   productUnit?: ProductUnit;
+  productMinQty?: number;
   productCondition?: ProductCondition;
   productDesc?: string;
   productImages?: string[];
@@ -56,6 +58,7 @@ export interface ProductUpdateInput {
   productPrice?: number;
   productLeftCount?: number;
   productUnit?: ProductUnit;
+  productMinQty?: number;
   productCondition?: ProductCondition;
   productDesc?: string;
   productImages?: string[];
