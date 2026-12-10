@@ -26,8 +26,11 @@ class ProductService {
 
     if (inquiry.productCategory)
       match.productCategory = inquiry.productCategory;
-    if (inquiry.search)
-      match.productName = { $regex: new RegExp(inquiry.search, "i") };
+    // ECOLOOP: inglizcha yoki koreyscha nom bo'yicha qidirish
+    if (inquiry.search) {
+      const regex = new RegExp(inquiry.search, "i");
+      match.$or = [{ productName: regex }, { productNameKo: regex }];
+    }
     const sort: T =
       inquiry.order === "productPrice"
         ? { [inquiry.order]: 1 }

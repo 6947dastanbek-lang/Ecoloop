@@ -9,6 +9,7 @@ import {
 export interface ProductPackage {
   size: string;
   label: string;
+  labelKo?: string;
   price: number;
 }
 
@@ -24,6 +25,8 @@ export interface Product {
   productPackages?: ProductPackage[];
   productCondition: ProductCondition;
   productDesc?: string;
+  productNameKo?: string;
+  productDescKo?: string;
   productImages: string[];
   productViews: number;
   createdAt: Date;
@@ -46,6 +49,8 @@ export interface ProductInput {
   productMinQty?: number;
   productCondition?: ProductCondition;
   productDesc?: string;
+  productNameKo?: string;
+  productDescKo?: string;
   productImages?: string[];
   productViews?: number;
 }
@@ -61,6 +66,8 @@ export interface ProductUpdateInput {
   productMinQty?: number;
   productCondition?: ProductCondition;
   productDesc?: string;
+  productNameKo?: string;
+  productDescKo?: string;
   productImages?: string[];
   productViews?: number;
 }

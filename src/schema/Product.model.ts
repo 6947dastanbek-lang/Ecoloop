@@ -53,6 +53,7 @@ const productSchema = new Schema(
                     _id: false,
                     size: { type: String, required: true },
                     label: { type: String, required: true },
+                    labelKo: { type: String },
                     price: { type: Number, required: true },
                 },
             ],
@@ -66,6 +67,15 @@ const productSchema = new Schema(
         },
 
         productDesc: {
+            type: String,
+        },
+
+        // ECOLOOP: koreyscha nom va tavsif (saytda 한국어 tanlanganda ko'rinadi)
+        productNameKo: {
+            type: String,
+        },
+
+        productDescKo: {
             type: String,
         },
 
