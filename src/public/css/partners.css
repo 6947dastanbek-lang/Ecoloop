@@ -1,0 +1,22 @@
+.request_name {
+  font-weight: 600;
+}
+.request_phone,
+.request_date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.request_message {
+  max-width: 320px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.partner-status[data-status="NEW"] {
+  --dot: var(--amber);
+}
+.partner-status[data-status="CONTACTED"] {
+  --dot: var(--cobalt);
+}
+.partner-status[data-status="DONE"] {
+  --dot: var(--moss);
+}

@@ -6,6 +6,7 @@ const routerAdmin = express.Router();
 
 import storeController from "./controllers/store.controller";
 import productController from "./controllers/product.controller";
+import partnerController from "./controllers/partner.controller";
 import makeUploader from "./libs/utils/uploader";
 // storeController'ni controller faylidan olib keldik
 
@@ -58,5 +59,17 @@ routerAdmin.post(
     "/user/edit",
     storeController.verifyStore,
     storeController.updateChosenUser,
+);
+
+/**Partner */
+routerAdmin.get(
+    "/partner/all",
+    storeController.verifyStore,
+    partnerController.getRequests,
+);
+routerAdmin.post(
+    "/partner/edit",
+    storeController.verifyStore,
+    partnerController.updateRequest,
 );
 export default routerAdmin;

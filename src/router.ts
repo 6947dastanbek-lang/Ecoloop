@@ -7,6 +7,7 @@ import memberController from "./controllers/member.controller";
 import uploader from "./libs/utils/uploader";
 import productController from "./controllers/product.controller";
 import orderController from "./controllers/order.controller";
+import partnerController from "./controllers/partner.controller";
 /**MEMBER**/
 
 router.get("/member/store", memberController.getStore);
@@ -52,4 +53,6 @@ router.post(
     memberController.verifyAuth,
     orderController.updateOrder,
 );
+/**PARTNER**/
+router.post("/partner/create", partnerController.createRequest);
 export default router;

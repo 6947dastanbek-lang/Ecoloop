@@ -15,7 +15,7 @@ import MemberService from "./Member.service";
 import { OrderStatus } from "../libs/enums/order.enum";
 import { MemberType } from "../libs/enums/member.enum";
 import ProductModel from "../schema/Product.model";
-import { ProductUnit } from "../libs/enums/product.enum";
+import { ProductCategory, ProductUnit } from "../libs/enums/product.enum";
 
 const BULK_MIN = 10; // ECOLOOP: litr va kg mahsulotlar kamida 10 tadan
 const MIN_ORDER_TOTAL = 100000; // ECOLOOP: eng kam buyurtma summasi
@@ -75,6 +75,9 @@ class OrderService {
         (ele: any) => String(ele._id) === String(item.productId),
       );
       if (!product) throw new Errors(HttpCode.BAD_REQUEST, Message.NO_DATA_FOUND);
+      // ECOLOOP: texnika savatda sotilmaydi, hamkorlik arizasi orqali beriladi
+      if (product.productCategory === ProductCategory.FARM_TECH)
+        throw new Errors(HttpCode.BAD_REQUEST, Message.PARTNERSHIP_ONLY);
 
       const isBulk =
         product.productUnit === ProductUnit.LITER ||

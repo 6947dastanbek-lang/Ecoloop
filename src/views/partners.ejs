@@ -1,0 +1,69 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/partners.css" />
+
+<body>
+  <div class="app_shell">
+    <%- include('includes/sidebar', { active: 'partners' }) %>
+
+    <main class="page_main">
+      <div class="page_head">
+        <div>
+          <h1>Partnership requests</h1>
+          <p><%= requests.filter(function (r) { return r.partnerStatus === 'NEW'; }).length %> new of <%= requests.length %> in total. Call the farm, then change the status.</p>
+        </div>
+      </div>
+
+      <div class="table_wrap">
+        <% if (requests.length === 0) { %>
+        <div class="empty_state">
+          <strong>No requests yet</strong>
+          Requests appear here when a farm fills in the form on the Partnership page.
+        </div>
+        <% } else { %>
+        <table class="data_table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Farm</th>
+              <th>Interested in</th>
+              <th>Message</th>
+              <th>Sent</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% requests.forEach(function (value) { %>
+            <tr>
+              <td class="request_name"><%= value.partnerName %></td>
+              <td class="request_phone"><%= value.partnerPhone %></td>
+              <td><%= value.partnerFarm %></td>
+              <td><%= value.partnerInterest %></td>
+              <td class="request_message"><%= value.partnerMessage %></td>
+              <td class="request_date"><%= new Date(value.createdAt).toLocaleDateString("en-CA") %></td>
+              <td>
+                <select
+                  class="spec_select partner-status"
+                  id="<%= value._id %>"
+                  data-status="<%= value.partnerStatus %>"
+                  aria-label="Status of the request from <%= value.partnerName %>"
+                >
+                  <option value="NEW" <%= value.partnerStatus === 'NEW' ? 'selected' : '' %>>New</option>
+                  <option value="CONTACTED" <%= value.partnerStatus === 'CONTACTED' ? 'selected' : '' %>>Contacted</option>
+                  <option value="DONE" <%= value.partnerStatus === 'DONE' ? 'selected' : '' %>>Done</option>
+                </select>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </main>
+  </div>
+
+  <script type="text/javascript" src="/js/partners.js"></script>
+</body>
+
+<%- include('includes/footer') %>

@@ -31,6 +31,7 @@ export enum Message {
     STORE_CANNOT_ORDER = "The store account cannot place orders. Log in as a customer to buy.",
     BULK_MIN_QUANTITY = "An item in your basket is below its minimum order quantity.",
     MIN_ORDER_TOTAL = "The minimum order is ₩100,000. Add more to your basket.",
+    PARTNERSHIP_ONLY = "Farm technology is offered through partnership. Remove it from your basket and send us a request.",
     WRONG_ITEM_PRICE = "A price in your basket is out of date. Remove the item and add it again.",
     BAD_REQUEST = "BAD_REQUEST",
 }
