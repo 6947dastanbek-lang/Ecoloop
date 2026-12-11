@@ -12,6 +12,7 @@
   --cobalt: #2e5bd8;
   --amber: #b97a0f;
   --plum: #8a4fa3;
+  --brick: #b5482f;
   --alert: #c2412d;
 
   --font_display: "Bricolage Grotesque", "Helvetica Neue", sans-serif;
@@ -346,6 +347,9 @@ th.num {
 }
 .chip_FEED {
   --chip: var(--amber);
+}
+.chip_GRAIN {
+  --chip: var(--brick);
 }
 .chip_FERTILIZER {
   --chip: var(--moss);
